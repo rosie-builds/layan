@@ -198,6 +198,7 @@ body{background:#FBF7F1}
 .hs .hcard b{display:block;padding:8px 10px 0;font-size:13px;line-height:1.45;min-height:44px}
 .hs .hcard span{display:block;padding:4px 10px 12px;font-weight:700;color:#7B1E3B;font-size:13px}
 #shopcount{padding:10px 16px 6px;font-size:13px;opacity:.75}
+.hs .hcard.off{display:none!important}
 #shopempty{display:none;padding:40px 16px;text-align:center;opacity:.7}
 .tab{position:fixed!important;bottom:0!important;left:0!important;right:0!important;z-index:900}
 .fabp{bottom:92px!important}
@@ -219,7 +220,7 @@ body{background:#FBF7F1}
       var okc = !cat || c.getAttribute('data-cat')===cat;
       var okq = !q || (c.getAttribute('data-name')||'').indexOf(q)>-1;
       var ok = okc && okq;
-      c.style.display = ok ? '' : 'none';
+      if(ok) c.classList.remove('off'); else c.classList.add('off');
       if(ok) n++;
     });
     count.textContent = (cat? cat + ' · ' : '') + n + ' منتج';
